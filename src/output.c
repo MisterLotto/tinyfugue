@@ -1254,7 +1254,7 @@ int redraw_window(Screen *screen, int already_clear)
 		if (!first) crnl(1);
 		first = 0;
 		hwrite(pl->str, pl->start,
-		    pl->len < Wrap - pl->indent ? pl->len : Wrap - pl->indent,
+		    pl->len,
 		    pl->indent);
 	    }
 	    if (node == screen->bot)
@@ -3112,7 +3112,7 @@ int clear_more(int new)
 		/* visible area is not full:  add to the top of visible area */
 		xy(1, winlines() - display_screen->viewsize + 1);
 		hwrite(pl->str, pl->start,
-		    pl->len < Wrap - pl->indent ? pl->len : Wrap - pl->indent,
+		    pl->len,
 		    pl->indent);
 	    } else {
 		/* visible area is full:  insert at top and push bottom off */
@@ -3122,7 +3122,7 @@ int clear_more(int new)
 		    xy(1, 1);
 		    tp(insert_line);
 		    hwrite(pl->str, pl->start,
-			pl->len < Wrap-pl->indent ? pl->len : Wrap-pl->indent,
+			pl->len,
 			pl->indent);
 		} else {
 		    need_redraw++;
